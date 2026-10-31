@@ -1,20 +1,58 @@
 import type { Project } from '../data/portfolio'
 import { Icon } from './Icon'
 
-const projectIcons = { 'grade-predictor': 'code', 'city-skyline': 'network', 'low-vision-navigation': 'scan', 'digital-diary': 'book', plantroute: 'leaf' } as const
-
 export function ProjectCard({ project }: { project: Project }) {
   const featured = project.id === 'grade-predictor'
-  return <article className={`project-card ${featured ? 'featured-card' : ''}`} aria-labelledby={`${project.id}-title`}>
-    <div className="flex items-center justify-between gap-3">
-      <span className="project-icon"><Icon name={projectIcons[project.id as keyof typeof projectIcons]} /></span>
-      <span className={project.ongoing ? 'status status-ongoing' : 'project-period'}>{project.ongoing && <span className="status-dot" />}{project.ongoing ? 'In progress' : project.period}</span>
-    </div>
-    <div className="project-heading"><p className="eyebrow">{project.organization} <span aria-hidden="true">/ {project.number}</span></p><h3 id={`${project.id}-title`}>{project.title}</h3><p className="project-summary">{project.summary}</p></div>
-    <div className="contribution"><p className="contribution-label">My contribution <span>· {project.role}</span></p><p>{project.contribution}</p></div>
-    {featured && <dl className="project-result"><div><dt>Course-GPA model MAE</dt><dd>0.159</dd></div><div><dt>Overall dataset records</dt><dd>~76,000</dd></div><div className="metric-note"><dt>Team model evaluation</dt><dd>15,227 held-out samples</dd></div></dl>}
-    <ul className="tags" aria-label={`${project.title} technologies and focus`}>{project.technologies.map(tag => <li key={tag}>{tag}</li>)}</ul>
-    {project.codeUrl && <a className="text-link project-code-link" href={project.codeUrl} target="_blank" rel="noopener noreferrer">View code <Icon name="github" /><span className="sr-only"> for {project.title} (opens in a new tab)</span></a>}
-    <details className="project-details"><summary aria-label={`${project.title}: project notes`}>Project notes <Icon name="plus" /></summary><div className="details-content">{project.ongoing && <p className="details-period">{project.period}</p>}{project.details.map(detail => <div key={detail.label}><h4>{detail.label}</h4><p>{detail.text}</p></div>)}</div></details>
-  </article>
+
+  return (
+    <article
+      id={project.id}
+      tabIndex={-1}
+      className={`fieldnotes-chapter ${featured ? 'chapter-featured' : 'chapter-compact'}`}
+      aria-labelledby={`${project.id}-title`}
+    >
+      <span className="chapter-number" aria-hidden="true">{project.number}</span>
+      <div className="chapter-body">
+        <div className="chapter-meta">
+          <p>{project.organization} <span aria-hidden="true">/</span> {project.role}</p>
+          <p>{project.period}{project.ongoing && <span className="chapter-status">In progress</span>}</p>
+        </div>
+        <h3 id={`${project.id}-title`}>{project.title}</h3>
+        <p className="chapter-summary">{project.summary}</p>
+        <div className="chapter-contribution">
+          <h4>My contribution</h4>
+          <p>{project.contribution}</p>
+        </div>
+        {featured && (
+          <div className="chapter-result" aria-label="Team model evaluation">
+            <p className="chapter-result-label">Team model evaluation</p>
+            <p className="chapter-metric">0.159 <span><abbr title="Mean absolute error">MAE</abbr></span></p>
+            <p className="chapter-evaluation">Course-GPA model · 15,227 held-out samples</p>
+            <p className="chapter-dataset">Approximately 76,000 course records in the overall dataset.</p>
+            <p className="chapter-caveat">These project evaluation results do not guarantee future grades.</p>
+          </div>
+        )}
+        {project.scope && <p className="project-scope"><span>{project.ongoing ? 'Current scope' : 'Scope'}</span>{project.scope}</p>}
+        <div className="chapter-links">
+          <ul className="chapter-technologies" aria-label={`${project.title} technologies and focus`}>
+            {project.technologies.map(tag => <li key={tag}>{tag}</li>)}
+          </ul>
+          {project.codeUrl && (
+            <a className="text-link" href={project.codeUrl} target="_blank" rel="noopener noreferrer">
+              View code for {project.title} <Icon name="github" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
+        <details className="project-details">
+          <summary aria-label={`${project.title}: project notes`}>
+            {featured ? 'Methods & project notes' : 'Project notes'} <Icon name="plus" />
+          </summary>
+          <div className="details-content">
+            {project.details.map(detail => <div key={detail.label}><h4>{detail.label}</h4><p>{detail.text}</p></div>)}
+          </div>
+        </details>
+      </div>
+    </article>
+  )
 }

@@ -9,6 +9,7 @@ export type Project = {
   ongoing: boolean
   summary: string
   contribution: string
+  scope?: string
   technologies: string[]
   codeUrl?: string
   details: { label: string; text: string }[]
@@ -27,21 +28,21 @@ export const projects: Project[] = [
   {
     id: 'grade-predictor', number: '01', title: 'Grade Predictor', category: 'Applied ML',
     organization: 'ACM SIGAIDA', role: 'Team Lead', period: 'Feb – May 2026', ongoing: false,
-    summary: 'From historical course data to more informed academic planning.',
+    summary: 'An ML web app for estimating performance in planned UIUC courses from historical course data and student information.',
     contribution: 'I led a four-person team and worked on data preparation, feature engineering, model training and evaluation, and integrating predictions into the web app.',
     technologies: ['Python', 'pandas', 'scikit-learn'],
     codeUrl: 'https://github.com/chuanlingyu/grade-predictor',
     details: [
-      { label: 'The team’s project', text: 'An ML web application for estimating performance in planned UIUC courses using historical course data and student information.' },
-      { label: 'My work', text: 'I cleaned and transformed data through GPA conversion, instructor aggregation, outlier filtering, and categorical encoding, then trained and evaluated Random Forest and Gradient Boosting regressors.' },
-      { label: 'A result & a lesson', text: 'The overall dataset contained roughly 76,000 course records. The team’s course-GPA model achieved 0.159 MAE on 15,227 held-out samples. We reframed student predictions around performance relative to a student’s usual baseline. These are project evaluation results, not a guarantee of future grades.' },
+      { label: 'Methods', text: 'I used Python and pandas for GPA conversion, instructor aggregation, outlier filtering, and categorical encoding, then trained and evaluated Random Forest and Gradient Boosting regressors with scikit-learn.' },
+      { label: 'Student predictions', text: 'The team also framed student predictions relative to a student’s usual performance baseline.' },
     ],
   },
   {
     id: 'city-skyline', number: '02', title: 'City Skyline', category: 'Software',
     organization: 'UIUC team project', role: 'Team Member', period: 'Sep 2026 – present', ongoing: true,
-    summary: 'Exploring how road networks can be represented and designed.',
+    summary: 'A road-network design prototype using graph and GeoJSON representations of intersections and road segments.',
     contribution: 'I’m working on FastAPI endpoint design for road-network nodes and edges, response schemas, and the organization of routers and services.',
+    scope: 'The map currently uses bundled JSON. Frontend/API integration, integrated traffic simulation, and optimization remain pending. API runtime testing is still pending.',
     technologies: ['React', 'TypeScript', 'FastAPI'],
     details: [
       { label: 'The team’s direction', text: 'An interactive traffic-network design tool involving map data, graph representations, a React/Vite frontend, and a FastAPI backend.' },
@@ -55,8 +56,9 @@ export const projects: Project[] = [
   {
     id: 'low-vision-navigation', number: '03', title: 'Low-Vision Navigation', category: 'Applied ML',
     organization: 'ACM SIGAIDA', role: 'Perception Team Member', period: 'Sep 2026 – present', ongoing: true,
-    summary: 'An accessibility project, starting with C++ inference.',
+    summary: 'A C++ inference prototype for a team project exploring low-vision navigation.',
     contribution: 'I configured a CMake-based C++ project with ONNX Runtime and developed a prototype for session setup, tensor preparation, inference, and output inspection.',
+    scope: 'Inference prototype only. Obstacle navigation, a complete perception pipeline, and production integration have not yet been verified.',
     technologies: ['C++', 'CMake', 'ONNX Runtime'],
     details: [
       { label: 'The team’s goal', text: 'Help people with low vision navigate their surroundings, including obstacles.' },
@@ -67,8 +69,9 @@ export const projects: Project[] = [
   {
     id: 'digital-diary', number: '04', title: 'Digital Diary', category: 'Software',
     organization: 'ACM SIGCHI', role: 'Team Member', period: 'Oct 2025 – May 2026', ongoing: false,
-    summary: 'Making space for personal reflection, with control over sharing.',
-    contribution: 'I contributed friend management, blocking, and journal-entry visibility controls, including authorization logic for private, friends-only, and public entries.',
+    summary: 'Social and privacy controls for a team journaling application.',
+    contribution: 'I contributed friend management, blocking, and authorization checks for private, friends-only, and public journal entries.',
+    scope: 'My work focused on social relationships and entry visibility within the larger AI-enhanced journaling application.',
     technologies: ['Privacy', 'Authorization', 'HCI'],
     details: [
       { label: 'The team’s project', text: 'An AI-enhanced journaling application developed through ACM SIGCHI.' },
@@ -78,8 +81,9 @@ export const projects: Project[] = [
   {
     id: 'plantroute', number: '05', title: 'PlantRoute', category: 'Software',
     organization: 'HackIllinois', role: 'Team Member', period: 'Feb 2026', ongoing: false,
-    summary: 'Personalized travel planning with sustainability in view.',
+    summary: 'Recommendations and carbon-impact displays for a sustainable travel-planning hackathon prototype.',
     contribution: 'I contributed personalized activity recommendations, attraction ranking based on traveler preferences, and carbon-impact displays during hackathon prototyping.',
+    scope: 'A team hackathon prototype. I used AI coding tools extensively for implementation and debugging; I did not own the full itinerary-generation or AI system.',
     technologies: ['Recommendations', 'AI-assisted prototyping'],
     details: [
       { label: 'The team’s project', text: 'An AI-enhanced sustainable travel planner generating multi-day itineraries and comparing travel options using estimated environmental impact.' },

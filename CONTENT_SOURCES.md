@@ -24,3 +24,13 @@ CV and CL files in Drive are excluded. Career documents are factual reference ma
 The user supplied https://github.com/chuanlingyu/grade-predictor in the October 24 audit request. This is the only project-specific repository link. Contact profiles retain their authorized résumé URLs. No invented screenshots, performance metrics, testimonials, or production-readiness claims are included.
 
 The introduction and visual theme are original editorial/design choices based on the documented CS + Philosophy interests. Reconfirm status and availability before any eventual public launch.
+
+## Engineering Fieldnotes redesign — October 31, 2026
+
+The user accepted the Phase 2 content audit and V1 visual slice, then authorized completion of the remaining local redesign and checks. Public wording carries forward the audit's conservative project boundaries. Individual contributions, team results, ongoing integration limits, and PlantRoute's AI coding-assistance disclosure remain visible in project chapters.
+
+The current public PDF is preserved unchanged from V0 (88,435 bytes). The additional 79.2% metric found during the audit remains excluded from HTML pending context. No screenshot, demo, repository link or runtime achievement was invented. The old source dates above are historical; the Phase 2 audit records the October 30 connected résumé and unavailable older references separately.
+
+The new optional Project.scope field centralizes visible project qualifications. Newly written contact copy uses Summer 2027 availability and omits unconfirmed exact dates. Fresh redesign checks and limits are recorded in docs/redesign/FINAL_REVIEW.md; VALIDATION.md remains historical. No publication or original-repository modification is authorized by these notes.
+
+The user subsequently authorized replacing the original project's files with the reviewed design on October 31, 2026. That integration changes no public project claims; see docs/redesign/INTEGRATION.md. No push, deployment or publication was authorized.

@@ -20,7 +20,7 @@ export function Header() {
 
   return <header className="site-header">
     <div className="container header-inner">
-      <a href="#home" className="wordmark" aria-label="Chuanling Yu, home" onClick={() => setOpen(false)}><span className="monogram">cy<span>.</span></span><span className="wordmark-name">Chuanling Yu</span></a>
+      <a href="#home" className="wordmark" aria-label="Chuanling Yu, home" onClick={() => setOpen(false)}><span className="wordmark-name">Chuanling Yu</span></a>
       <button ref={menuButton} className="menu-button" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-controls="main-navigation" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} /></button>
       <nav id="main-navigation" aria-label="Main navigation" className={`navigation ${open ? 'is-open' : ''}`}>
         {links.map(([id, text]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{text}</a>)}
