@@ -91,10 +91,7 @@ svg { flex-shrink: 0; }
 .chapter-contribution p { font-size: 17px; line-height: 1.75; max-width: 70ch; color: var(--muted); }
 .chapter-result { border-block: 1px solid var(--rule); padding-block: 22px; margin-top: 28px; }
 .chapter-metric { font: 49px/1.15 var(--font-serif); letter-spacing: -1.5px; }
-.chapter-metric span { font: 14px var(--font-sans); letter-spacing: 0; color: var(--muted); margin-left: 4px; }
-.chapter-evaluation { margin-top: 8px; font-size: 16px; line-height: 1.6; }
 .chapter-dataset { font-size: 15px; color: var(--muted); line-height: 1.7; margin-top: 10px; }
-.chapter-caveat { font-size: 13px; color: var(--muted); line-height: 1.7; margin-top: 4px; }
 .project-scope { max-width: 75ch; margin-top: 16px; color: var(--muted); font-size: 14px; line-height: 1.75; }
 .project-scope > span { font-weight: 600; color: var(--ink); margin-right: 8px; }
 .chapter-links { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; margin-block: 14px 8px; }

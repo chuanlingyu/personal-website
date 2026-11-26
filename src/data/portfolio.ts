@@ -20,57 +20,53 @@ export const profile = {
   email: 'chuanyuling@gmail.com',
   github: 'https://github.com/chuanlingyu',
   linkedin: 'https://www.linkedin.com/in/chuanling-yu',
-  resume: '/Chuanling%20Yu%20Resume.pdf',
+  resume: '/Chuanling%20Yu%27s%20Resume.pdf',
 }
 
 // Factual sources and accuracy decisions are documented in CONTENT_SOURCES.md.
 export const projects: Project[] = [
   {
-    id: 'grade-predictor', number: '01', title: 'Grade Predictor', category: 'Applied ML',
+    id: 'city-skyline', number: '01', title: 'City Skyline', category: 'Software',
+    organization: 'UIUC team project', role: 'Team Member', period: 'Sep 2026 – present', ongoing: true,
+    summary: 'A map-based prototype for road-network design and traffic simulation.',
+    contribution: 'I built FastAPI endpoints and typed React actions that add or remove directed roads, reload the road graph, and rerun the team’s traffic simulation after successful edits. I connected the map to backend data for intersections and road segments, then added Leaflet direction arrows and display-only offsets to separate overlapping roads without changing coordinates or graph connections.',
+    scope: 'Map controls for adding and removing roads are still pending.',
+    technologies: ['React', 'TypeScript', 'FastAPI', 'Leaflet'],
+    details: [
+      { label: 'Directed road edits', text: 'The removal endpoint uses the start node, end node, and edge key to identify a single directed road segment.' },
+      { label: 'Overlapping roads', text: 'The map applies offsets to roads whose paths share the same coordinates in reverse order.' },
+    ],
+  },
+  {
+    id: 'low-vision-navigation', number: '02', title: 'Low-Vision Navigation', category: 'Applied ML',
+    organization: 'ACM SIGAIDA', role: 'Perception Team Member', period: 'Sep 2026 – present', ongoing: true,
+    summary: 'A Windows object-detection prototype for a team project exploring low-vision navigation.',
+    contribution: 'I integrated YOLOE into a C++/OpenCV detector with ONNX Runtime and checked bounding boxes, classes, and confidence scores against Python inference on Windows. I built a webcam demo with live boxes, labels, and scores, separated the reusable perception library from desktop camera and window code, and adapted detections to the app’s existing result interface.',
+    scope: 'iOS integration and obstacle navigation remain unverified.',
+    technologies: ['C++', 'OpenCV', 'ONNX Runtime', 'CMake'],
+    details: [
+      { label: 'Windows verification', text: 'The C++ and Python comparison used test images in landscape and portrait orientations.' },
+      { label: 'App result adapter', text: 'The adapter maps detections to the app’s result type and reports distance as unknown.' },
+    ],
+  },
+  {
+    id: 'grade-predictor', number: '03', title: 'Grade Predictor', category: 'Applied ML',
     organization: 'ACM SIGAIDA', role: 'Team Lead', period: 'Feb – May 2026', ongoing: false,
     summary: 'An ML web app for estimating performance in planned UIUC courses from historical course data and student information.',
-    contribution: 'I led a four-person team and worked on data preparation, feature engineering, model training and evaluation, and integrating predictions into the web app.',
+    contribution: 'I led a four-person team, built GPA and instructor features in pandas, trained a Random Forest with scikit-learn, and helped integrate personalized course estimates into the web app.',
+    scope: 'The earlier evaluation used instructor averages calculated before the train/test split, allowing information from the test set to affect training.',
     technologies: ['Python', 'pandas', 'scikit-learn'],
     codeUrl: 'https://github.com/chuanlingyu/grade-predictor',
     details: [
-      { label: 'Methods', text: 'I used Python and pandas for GPA conversion, instructor aggregation, outlier filtering, and categorical encoding, then trained and evaluated Random Forest and Gradient Boosting regressors with scikit-learn.' },
+      { label: 'Methods', text: 'I used Python and pandas for GPA conversion, instructor aggregation, outlier filtering, and categorical encoding. The team explored Random Forest and Gradient Boosting regressors.' },
       { label: 'Student predictions', text: 'The team also framed student predictions relative to a student’s usual performance baseline.' },
-    ],
-  },
-  {
-    id: 'city-skyline', number: '02', title: 'City Skyline', category: 'Software',
-    organization: 'UIUC team project', role: 'Team Member', period: 'Sep 2026 – present', ongoing: true,
-    summary: 'A road-network design prototype using graph and GeoJSON representations of intersections and road segments.',
-    contribution: 'I’m working on FastAPI endpoint design for road-network nodes and edges, response schemas, and the organization of routers and services.',
-    scope: 'The map currently uses bundled JSON. Frontend/API integration, integrated traffic simulation, and optimization remain pending. API runtime testing is still pending.',
-    technologies: ['React', 'TypeScript', 'FastAPI'],
-    details: [
-      { label: 'The team’s direction', text: 'An interactive traffic-network design tool involving map data, graph representations, a React/Vite frontend, and a FastAPI backend.' },
-      {
-        label: 'My current work',
-        text: 'My work includes graph and GeoJSON representations of road intersections and segments. The repository contains node and edge API implementations, while the map currently loads bundled JSON. Frontend/API integration and runtime verification remain pending.'
-      },
-      { label: 'Current team status', text: 'Map visualization currently uses bundled JSON. Frontend/API integration, integrated traffic simulation, and optimization remain pending.' },
-    ],
-  },
-  {
-    id: 'low-vision-navigation', number: '03', title: 'Low-Vision Navigation', category: 'Applied ML',
-    organization: 'ACM SIGAIDA', role: 'Perception Team Member', period: 'Sep 2026 – present', ongoing: true,
-    summary: 'A C++ inference prototype for a team project exploring low-vision navigation.',
-    contribution: 'I configured a CMake-based C++ project with ONNX Runtime and developed a prototype for session setup, tensor preparation, inference, and output inspection.',
-    scope: 'Inference prototype only. Obstacle navigation, a complete perception pipeline, and production integration have not yet been verified.',
-    technologies: ['C++', 'CMake', 'ONNX Runtime'],
-    details: [
-      { label: 'The team’s goal', text: 'Help people with low vision navigate their surroundings, including obstacles.' },
-      { label: 'My demonstrated work', text: 'A C++ machine-learning inference prototype that initializes model sessions, prepares input tensors, runs inference calls, and inspects output tensors.' },
-      { label: 'Current scope', text: 'Working obstacle navigation, a complete perception pipeline, and production integration have not been verified. My broader computer-vision and OpenCV experience is still developing.' },
     ],
   },
   {
     id: 'digital-diary', number: '04', title: 'Digital Diary', category: 'Software',
     organization: 'ACM SIGCHI', role: 'Team Member', period: 'Oct 2025 – May 2026', ongoing: false,
     summary: 'Social and privacy controls for a team journaling application.',
-    contribution: 'I contributed friend management, blocking, and authorization checks for private, friends-only, and public journal entries.',
+    contribution: 'I contributed friend management, blocking, and server-side authorization checks for private, friends-only, and public journal entries.',
     scope: 'My work focused on social relationships and entry visibility within the larger AI-enhanced journaling application.',
     technologies: ['Privacy', 'Authorization', 'HCI'],
     details: [

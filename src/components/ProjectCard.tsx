@@ -2,7 +2,8 @@ import type { Project } from '../data/portfolio'
 import { Icon } from './Icon'
 
 export function ProjectCard({ project }: { project: Project }) {
-  const featured = project.id === 'grade-predictor'
+  const featured = project.id === 'city-skyline'
+  const showDataset = project.id === 'grade-predictor'
 
   return (
     <article
@@ -23,13 +24,11 @@ export function ProjectCard({ project }: { project: Project }) {
           <h4>My contribution</h4>
           <p>{project.contribution}</p>
         </div>
-        {featured && (
-          <div className="chapter-result" aria-label="Team model evaluation">
-            <p className="chapter-result-label">Team model evaluation</p>
-            <p className="chapter-metric">0.159 <span><abbr title="Mean absolute error">MAE</abbr></span></p>
-            <p className="chapter-evaluation">Course-GPA model · 15,227 held-out samples</p>
-            <p className="chapter-dataset">Approximately 76,000 course records in the overall dataset.</p>
-            <p className="chapter-caveat">These project evaluation results do not guarantee future grades.</p>
+        {showDataset && (
+          <div className="chapter-result">
+            <p className="chapter-result-label">Dataset size</p>
+            <p className="chapter-metric">≈76,000</p>
+            <p className="chapter-dataset">Historical UIUC course records in the overall dataset.</p>
           </div>
         )}
         {project.scope && <p className="project-scope"><span>{project.ongoing ? 'Current scope' : 'Scope'}</span>{project.scope}</p>}
@@ -46,7 +45,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
         <details className="project-details">
           <summary aria-label={`${project.title}: project notes`}>
-            {featured ? 'Methods & project notes' : 'Project notes'} <Icon name="plus" />
+            {showDataset ? 'Methods & project notes' : 'Project notes'} <Icon name="plus" />
           </summary>
           <div className="details-content">
             {project.details.map(detail => <div key={detail.label}><h4>{detail.label}</h4><p>{detail.text}</p></div>)}
